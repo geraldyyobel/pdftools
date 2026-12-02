@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f65b38">
-  <meta name="description" content="Alat PDF, gambar, QR, barcode, dan teks. Konversi, kompres, hapus background, compare teks, hitung kata, serta find and replace langsung di browser.">
+  <meta name="description" content="Alat PDF, gambar, QR, teks, dan Excel. Convert Word, Excel, PowerPoint, gambar, serta dokumen ke PDF langsung di browser.">
   <title>Lembar — PDF, gambar, QR, teks & Excel tools.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f65b38'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='white'/%3E%3Cpath d='M18 7v6h5M13 17h7M13 20h7' fill='none' stroke='%23f65b38' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/excel.css">
+  <link rel="stylesheet" href="/convert.css">
   <script type="module" src="/app.js"></script>
   <script type="module" src="/image-tools.js"></script>
   <script type="module" src="/background-tools.js"></script>
   <script type="module" src="/qr-tools.js"></script>
   <script type="module" src="/text-tools.js"></script>
   <script type="module" src="/excel-tools.js"></script>
+  <script type="module" src="/convert-tools.js"></script>
 </head>
 <body>
   <svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -41,6 +43,7 @@
         <button class="nav-tool" data-tool="extract"><svg><use href="#i-split"/></svg><span>Ambil halaman</span><span class="nav-indicator"></span></button>
         <button class="nav-tool" data-tool="rotate"><svg><use href="#i-rotate"/></svg><span>Putar PDF</span><span class="nav-indicator"></span></button>
         <button class="nav-tool" data-tool="compress"><svg><use href="#i-compress"/></svg><span>Kompres PDF</span><span class="nav-indicator"></span></button>
+        <button class="nav-tool" data-convert-tool><svg><use href="#i-file"/></svg><span>Convert ke PDF</span></button>
       </nav>
       </details><details class="tool-group"><summary><svg><use href="#i-compress"/></svg><span>Alat Gambar</span><span class="group-chevron" aria-hidden="true"></span></summary>
       <nav aria-label="Pilih alat gambar">

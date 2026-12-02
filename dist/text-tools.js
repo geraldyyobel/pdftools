@@ -42,7 +42,7 @@ function open(value){
   if(mode==='count')void process();
 }
 document.querySelectorAll('[data-text-tool]').forEach(button=>button.addEventListener('click',()=>open(button.dataset.textTool)));
-document.querySelectorAll('[data-tool],[data-image-tool],[data-background-tool],[data-qr-tool],[data-excel-tool]').forEach(button=>button.addEventListener('click',()=>{invalidate();panel.hidden=true;}));
+document.querySelectorAll('[data-tool],[data-image-tool],[data-background-tool],[data-qr-tool],[data-excel-tool],[data-convert-tool]').forEach(button=>button.addEventListener('click',()=>{invalidate();panel.hidden=true;}));
 for(const id of ['text-source','text-second','text-options'])$(id).addEventListener('input',()=>{invalidate();message();if(mode==='count')timer=setTimeout(()=>void process(),180);});
 $('text-process').onclick=()=>process();
 $('text-clear').onclick=()=>{$('text-source').value='';$('text-second').value='';open(mode);$('text-source').focus();};
