@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f65b38">
   <meta name="description" content="Alat PDF, gambar, QR, barcode, dan teks. Konversi, kompres, hapus background, compare teks, hitung kata, serta find and replace langsung di browser.">
-  <title>Lembar — PDF, gambar, QR & text tools.</title>
+  <title>Lembar — PDF, gambar, QR, teks & Excel tools.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f65b38'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='white'/%3E%3Cpath d='M18 7v6h5M13 17h7M13 20h7' fill='none' stroke='%23f65b38' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/excel.css">
   <script type="module" src="/app.js"></script>
   <script type="module" src="/image-tools.js"></script>
   <script type="module" src="/background-tools.js"></script>
   <script type="module" src="/qr-tools.js"></script>
   <script type="module" src="/text-tools.js"></script>
+  <script type="module" src="/excel-tools.js"></script>
 </head>
 <body>
   <svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -65,6 +67,14 @@
         <button class="nav-tool" data-text-tool="extract">Ekstrak email & telepon</button>
       </nav></details>
     </div>
+    <details class="tool-group"><summary><svg><use href="#i-text"/></svg><span>Excel Tools</span><span class="group-chevron" aria-hidden="true"></span></summary><nav aria-label="Pilih alat Excel">
+      <button class="nav-tool" data-excel-tool="merge">Merge Excel</button>
+      <button class="nav-tool" data-excel-tool="split">Split Excel</button>
+      <button class="nav-tool" data-excel-tool="compare">Bandingkan dua Excel</button>
+      <button class="nav-tool" data-excel-tool="dedupe">Hapus data duplikat</button>
+      <button class="nav-tool" data-excel-tool="convert">Convert Excel, CSV, JSON</button>
+      <button class="nav-tool" data-excel-tool="diff">Cari perbedaan otomatis</button>
+    </nav></details>
     <div class="privacy-note"><svg><use href="#i-shield"/></svg><strong>File tetap milikmu.</strong><p>File diproses di browser dan tidak diunggah ke server.</p></div>
     <span class="sidebar-footer">Sedikit klik. Lebih beres.</span>
   </aside>

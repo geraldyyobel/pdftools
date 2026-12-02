@@ -1,5 +1,13 @@
 # Lembar
 
+## Excel Tools
+
+The Excel Tools dropdown supports XLSX/XLS/CSV/JSON input, header-aligned row merge (one selected sheet per file), split all sheets or split by row count (ZIP), two-file comparison by row position or unique ID, automatic unique-key discovery, duplicate removal by selected columns, and conversion of one selected sheet to XLSX, CSV or JSON. All processing runs in a lazy classic worker with locally bundled SheetJS CE 0.20.3 (Apache-2.0); ZIP uses the existing fflate bundle. No input file is uploaded. SheetJS source: https://docs.sheetjs.com/docs/getting-started/installation/standalone/ . License is included under `dist/vendor/SheetJS.LICENSE`.
+
+These are tabular **value** operations: formatting, macros, links, charts and active formulas are not retained. Excel cached formula values are used, never recalculated; formulas without cached values are rejected. Dates from Excel use serial numbers. CSV cells are read as text to preserve leading zeros. CSV export prefixes potentially formula-like strings with an apostrophe. JSON input supports arrays of flat objects or arrays of rows, and JSON output is an array of objects. Row 1 must have unique nonempty headers for operations that use headers. Numbers and strings compare distinctly; empty/missing cells compare equally. ID comparisons reject duplicate/empty keys. Automatic mode picks the first shared unique column, which the user should confirm represents a real ID. Preview shows only 20 data rows; downloads contain the complete result.
+
+Limits: 10 MB/file, 30 MB total, 10 files, 100,000 data rows, 100 columns, 500,000 total selected cells, at most 100 row-split parts and 100,000 report entries. Merge uses selection order. Split output sheet files are numbered in original sheet order; row splits repeat the header. Source files are never modified.
+
 ## Text Tools
 
 The Text Tools dropdown includes line-by-line comparison, duplicate-line removal, live word/character counting, uppercase/lowercase, literal find-and-replace, and email/phone extraction. Operations run in a lazy module worker without new dependencies, file uploads, or browser storage. Results can be copied or downloaded as UTF-8 TXT; edits invalidate prior downloads.
