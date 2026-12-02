@@ -1,0 +1,7 @@
+work/
+outputs/
+.sites-runtime/
+.openai/
+.codex/
+node_modules/
+*.log

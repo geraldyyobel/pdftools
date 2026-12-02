@@ -1,0 +1,14 @@
+U2NETP model (u2netp.onnx)
+Architecture: U^2-Net, Xuebin Qin et al. https://github.com/xuebinqin/U-2-Net
+Model distribution: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+MD5: 8e83ca70e441ab06c318d82300c84806
+License: Apache-2.0; see U2NET-LICENSE.
+
+ONNX Runtime Web 1.20.1
+Copyright (c) Microsoft Corporation. MIT License.
+https://www.npmjs.com/package/onnxruntime-web/v/1.20.1
+Included unchanged runtime files: ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs,
+ort-wasm-simd-threaded.wasm. See ONNXRUNTIME-LICENSE and ONNXRUNTIME-ThirdPartyNotices.txt.
+
+Application background-core.mjs, background-worker.js, and background-tools.js
+implement normalization, mask composition, and the local editing UI.

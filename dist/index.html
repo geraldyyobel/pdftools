@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f65b38">
+  <meta name="description" content="Alat PDF, gambar, QR, barcode, dan teks. Konversi, kompres, hapus background, compare teks, hitung kata, serta find and replace langsung di browser.">
+  <title>Lembar — PDF, gambar, QR & text tools.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f65b38'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='white'/%3E%3Cpath d='M18 7v6h5M13 17h7M13 20h7' fill='none' stroke='%23f65b38' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/image-tools.js"></script>
+  <script type="module" src="/background-tools.js"></script>
+  <script type="module" src="/qr-tools.js"></script>
+  <script type="module" src="/text-tools.js"></script>
+</head>
+<body>
+  <svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h3v3h-6zM12 3v3m0 6h3m-3 3v6m6-9h3"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M12 5v15M8 20h8M4 5v3m16-3v3"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v10M16 21h3a2 2 0 0 0 2-2V9M10 6h6l3 3v9H9V6Z"/><path d="M16 6v4h3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 3v2m0 4v2m0 4v2m0 4v1"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.7 8.4M3 4v6h6"/><path d="M10 8h6v9h-6z"/></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5M3 3l5 5m13-5-5 5M3 21l5-5m13 5-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M5 18v3h14v-3"/></symbol>
+  </defs></svg>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Lembar, halaman utama"><span class="brand-mark"><svg><use href="#i-file"/></svg></span>lembar<span class="brand-dot">.</span></a>
+    <div class="sidebar-main"><details class="tool-group" open><summary><svg><use href="#i-file"/></svg><span>Alat PDF</span><span class="group-chevron" aria-hidden="true"></span></summary>
+      <nav aria-label="Pilih alat PDF">
+        <button class="nav-tool active" data-tool="merge" aria-current="page"><svg><use href="#i-merge"/></svg><span>Gabung PDF</span><span class="nav-indicator"></span></button>
+        <button class="nav-tool" data-tool="extract"><svg><use href="#i-split"/></svg><span>Ambil halaman</span><span class="nav-indicator"></span></button>
+        <button class="nav-tool" data-tool="rotate"><svg><use href="#i-rotate"/></svg><span>Putar PDF</span><span class="nav-indicator"></span></button>
+        <button class="nav-tool" data-tool="compress"><svg><use href="#i-compress"/></svg><span>Kompres PDF</span><span class="nav-indicator"></span></button>
+      </nav>
+      </details><details class="tool-group"><summary><svg><use href="#i-compress"/></svg><span>Alat Gambar</span><span class="group-chevron" aria-hidden="true"></span></summary>
+      <nav aria-label="Pilih alat gambar">
+        <button class="nav-tool" data-image-tool="convert"><svg><use href="#i-file"/></svg><span>Konversi gambar</span></button>
+        <button class="nav-tool" data-image-tool="resize"><svg><use href="#i-compress"/></svg><span>Kompres & resize</span></button>
+        <button class="nav-tool" data-image-tool="crop"><svg><use href="#i-plus"/></svg><span>Crop gambar</span></button>
+        <button class="nav-tool" data-image-tool="metadata"><svg><use href="#i-shield"/></svg><span>Hapus EXIF</span></button>
+        <button class="nav-tool" data-image-tool="batch"><svg><use href="#i-merge"/></svg><span>Batch converter</span></button>
+        <button class="nav-tool" data-background-tool><svg><use href="#i-split"/></svg><span>Hapus background</span></button>
+      </nav>
+      </details><details class="tool-group"><summary><svg><use href="#i-qr"/></svg><span>QR & Barcode</span><span class="group-chevron" aria-hidden="true"></span></summary>
+      <nav aria-label="Pilih alat QR dan barcode">
+        <button class="nav-tool" data-qr-tool="generate">QR Code Generator</button>
+        <button class="nav-tool" data-qr-tool="scan">QR Code Scanner</button>
+        <button class="nav-tool" data-qr-tool="wifi">QR WiFi</button>
+        <button class="nav-tool" data-qr-tool="whatsapp">QR WhatsApp</button>
+        <button class="nav-tool" data-qr-tool="barcode">Barcode inventaris</button>
+      </nav></details>
+      <details class="tool-group"><summary><svg><use href="#i-text"/></svg><span>Text Tools</span><span class="group-chevron" aria-hidden="true"></span></summary><nav aria-label="Pilih alat teks">
+        <button class="nav-tool" data-text-tool="compare">Compare dua teks</button>
+        <button class="nav-tool" data-text-tool="dedupe">Hapus baris duplikat</button>
+        <button class="nav-tool" data-text-tool="count">Word & character counter</button>
+        <button class="nav-tool" data-text-tool="case">Uppercase & lowercase</button>
+        <button class="nav-tool" data-text-tool="replace">Find and replace</button>
+        <button class="nav-tool" data-text-tool="extract">Ekstrak email & telepon</button>
+      </nav></details>
+    </div>
+    <div class="privacy-note"><svg><use href="#i-shield"/></svg><strong>File tetap milikmu.</strong><p>File diproses di browser dan tidak diunggah ke server.</p></div>
+    <span class="sidebar-footer">Sedikit klik. Lebih beres.</span>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><span class="breadcrumb">Alat PDF <span>/</span> <strong id="breadcrumb">Gabung PDF</strong></span><span class="local-badge"><svg><use href="#i-shield"/></svg>Diproses di perangkat</span></header>
+    <main>
+      <div class="heading-row"><div><p class="eyebrow accent">RUANG KERJA PDF</p><h1 id="tool-title">Gabung PDF<span>.</span></h1><p id="tool-description" class="description">Beberapa file, jadi satu. Susun sesuai urutan yang kamu mau.</p></div><span class="tool-number" aria-hidden="true">01 / 04</span></div>
+      <section class="workspace" aria-labelledby="tool-title">
+        <div class="workspace-head"><div><span class="step-number">1</span><h2 id="workspace-title">Pilih dokumen</h2></div><span id="file-summary">Belum ada file</span></div>
+        <div class="workspace-content">
+          <div class="dropzone" id="dropzone">
+            <div class="upload-icon"><svg><use href="#i-upload"/></svg></div>
+            <h3 id="drop-title">Letakkan PDF di sini</h3><p>atau pilih dari perangkatmu</p>
+            <button id="pick-files" class="button primary"><span>Pilih file PDF</span><svg><use href="#i-plus"/></svg></button>
+            <input id="file-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+            <span class="file-limit">PDF saja · Maks. 50 MB per file · Total 100 MB</span>
+          </div>
+          <div id="files-area" hidden><div class="files-toolbar"><p id="order-hint">Urutan file menentukan urutan halaman hasil.</p><button class="text-button" id="add-files">+ Tambah file</button></div><ol id="file-list" aria-label="Dokumen yang dipilih"></ol></div>
+          <div id="tool-options" hidden></div>
+          <div id="feedback" role="status" aria-live="polite" hidden></div>
+          <div id="result" class="result" hidden></div>
+        </div>
+        <div class="workspace-bottom"><span id="action-hint">Pilih minimal 2 file PDF untuk digabungkan.</span><button id="process" class="button primary" disabled><span>Gabungkan PDF</span><svg><use href="#i-arrow"/></svg></button></div>
+      </section>
+      <div class="below-workspace"><span><svg><use href="#i-shield"/></svg>Tanpa unggah. Tanpa menyimpan file.</span><button id="reset" class="text-button" hidden>Mulai ulang</button></div>
+      <section class="how-it-works" aria-label="Cara menggunakan"><div><span>01</span><p>Pilih PDF<strong>Ambil file dari perangkatmu.</strong></p></div><div><span>02</span><p>Atur sesuai kebutuhan<strong>Susun file atau pilih halaman.</strong></p></div><div><span>03</span><p>Simpan hasilnya<strong>Unduh PDF yang sudah beres.</strong></p></div></section>
+    </main>
+    <footer class="footer"><span>lembar. <span>Alat kecil untuk pekerjaan sehari-hari.</span></span><span>Dibuat untuk tetap simpel.</span></footer>
+  </div>
+</body>
+</html>

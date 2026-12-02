@@ -1,0 +1,55 @@
+# Lembar
+
+## Text Tools
+
+The Text Tools dropdown includes line-by-line comparison, duplicate-line removal, live word/character counting, uppercase/lowercase, literal find-and-replace, and email/phone extraction. Operations run in a lazy module worker without new dependencies, file uploads, or browser storage. Results can be copied or downloaded as UTF-8 TXT; edits invalidate prior downloads.
+
+Comparison normalizes CRLF/CR to LF and uses bounded LCS (maximum 4 million table cells / 10,000 combined lines). Added/deleted/equal lines have text markers and line numbers, not color alone. Text is rendered using DOM textContent/value, never interpreted as HTML. Duplicate removal keeps the first original line and its position; optional trim/case settings affect matching only. Terminal newline is preserved separately. Character counting uses Intl.Segmenter grapheme clusters where available, with a disclosed code-point fallback; whitespace includes spaces/tabs/newlines. Words use Intl.Segmenter word-like segments, and an empty input has zero lines. A trailing newline adds a blank line to the counter and comparison.
+
+Find/replace escapes the search as a literal regex and uses a replacement callback, so symbols such as `.*` and `$&` remain ordinary text. Search is case-sensitive by default. Empty search is rejected. Transform input is capped at 500,000 UTF-16 units per column, and replacement output is capped at 2 million units.
+
+Extraction finds common ASCII email patterns and 8–15-digit phone candidates, preserves first-seen formatting, deduplicates emails case-insensitively and phones by digits, avoids matches inside detected emails, and excludes common date patterns. It does not verify deliverability, phone ownership, country validity, or distinguish every long number from inventory codes. These limits are disclosed in the interface.
+
+## QR & Barcode Tools
+
+The sidebar groups PDF, Image, and QR/Barcode tools into native keyboard-accessible `<details>` dropdowns. Selecting a tool expands its group and collapses the others.
+
+- QR Code Generator: UTF-8 text/URLs (up to 2000 bytes), M error correction, four-module quiet zone, integer-scaled black-on-white PNG and scalable SVG.
+- QR Code Scanner: one QR per image (JPG/PNG/WEBP/HEIC via the existing image decoder), or explicit camera opt-in. Camera processing stays local, requests video only, and stops on successful decoding, manual stop, category collapse, route change, document hiding, or page exit. Late-granted permission after leaving is cleaned up immediately. Camera requires secure context (HTTPS or localhost); image scanning is the fallback.
+- QR WiFi: escaped SSID/password fields, WPA/WPA2 Personal, WEP, open network, and hidden SSID. Generated QR contains the credentials by design; no persistent storage is used.
+- QR WhatsApp: validates an international number and URL-encodes an optional starting message. It does not contact WhatsApp or send messages while generating.
+- Inventory barcode generator: Code 128, 1–80 printable ASCII characters, PNG/SVG downloads. It labels an existing item code; it does not create inventory records.
+
+Scan contents are shown as plain text. Only HTTP/HTTPS links without embedded credentials get a separate explicit open action; QR links are never opened automatically. Input changes invalidate old downloads. The generator/decoder/barcode libraries are bundled locally and loaded on demand: qrcode-generator 1.4.4 (MIT, Kazuhiko Arase), jsQR 1.4.0 (Apache-2.0), JsBarcode 3.11.6 (MIT). Licenses and attribution are included under `dist/vendor`.
+
+## Image tools
+
+### Remove and replace background
+
+The Image Tools menu includes **Hapus background**: local AI foreground segmentation, transparent PNG, solid colors (picker/HEX/swatches), and custom background images. Images are processed in a module worker with ONNX Runtime Web 1.20.1 and U2NETP. Model/runtime files are self-hosted under `dist/vendor/background`; approximately 16 MB is fetched only when removal first runs. No third-party image API or photo uploads are used. Cancellation terminates the worker; retry creates a fresh session. A completed cutout is cached in memory so changing backgrounds does not rerun inference. Output is PNG, capped at 2048 pixels on the longest side. Background images use centered cover placement. Fine hair, translucent objects, and similar foreground/background colors may not segment perfectly.
+
+Model source: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx; verified MD5 `8e83ca70e441ab06c318d82300c84806`. Model architecture and Apache-2.0 license: https://github.com/xuebinqin/U-2-Net. Runtime: https://www.npmjs.com/package/onnxruntime-web/v/1.20.1, MIT. Runtime and model licenses and runtime third-party notices are included in `dist/vendor/background`.
+
+The shared sidebar now contains an Image Tools group: convert, compress/resize, crop, remove EXIF, and batch conversion with ZIP download. Accepted inputs: JPG/JPEG, PNG, WEBP, HEIC/HEIF. Output: JPG, PNG, WEBP (no HEIC encoder). HEIC decoding uses the lazy-loaded local heic-to 1.6.7 distribution, which includes a decoder worker. ZIP generation uses the lazy-loaded local fflate 0.8.2 module. Licenses are included under `dist/vendor`.
+
+Image quality is an encoder setting, not a guaranteed percentage reduction. PNG is lossless and does not use the quality slider. Resize fits within the specified bounds, keeps aspect ratio, and does not upscale. Crop supports pointer selection and keyboard-editable source pixel coordinates. Metadata removal re-encodes decoded pixels without copying source EXIF/GPS/XMP. JPG/HEIC become quality-100 JPG; PNG/WEBP become PNG. Animation/multiframe inputs produce a single image. JPG transparency is flattened to white. Original files are never modified.
+
+Limits: 30 MB per image, 100 MB per selection, 30 files, 40 megapixels per image, and 80 megapixels across retained decoded images. Batch processing is sequential; results can be downloaded individually or as one ZIP. HEIC and ZIP dependencies load only when needed. No file contents are sent to a server.
+
+A lightweight Indonesian PDF workspace. Static HTML, CSS and native JavaScript; no framework, build step, analytics or server upload endpoint.
+
+- Merge PDFs with an explicit file order.
+- Extract selected pages into one PDF, preserving the input order and removing duplicate page numbers.
+- Rotate every page relative to its existing rotation.
+- Compress a PDF toward a 1–90% file-size reduction target, with presets and actual before/after sizes. Compression uses progressively stronger JPEG settings and downsampling for supported RGB/Gray JPEG and Flate images. Text stays as text. The percentage is a best-effort size target, never a promise or a JPEG-quality setting.
+- Download the result locally. Original files are never modified.
+
+The bundled pdf-lib 1.17.1 module is loaded only inside a module worker, on the first PDF action. Local system fonts avoid extra font requests. Files stay in browser memory until reset or navigation. Limits: 50 MiB per file, 100 MiB total, 30 files. Password-protected PDFs are unsupported. Merging/extracting may not preserve document-level bookmarks, interactive form behavior, digital signatures or accessibility tags; use ordinary document PDFs and keep originals.
+
+Serve `dist` with any static HTTP server. `.openai/hosting.json` configures Sites hosting. No install or build is required. Browser support: modern browsers with ES modules, module workers, File/Blob and object URLs.
+
+`dist/vendor/pdf-lib.LICENSE.md` contains the bundled library license. The app makes no runtime calls to a third-party PDF service.
+
+Optional WebMCP tools are registered only when `document.modelContext` is available; unsupported browsers keep the same interface.
+
+Compression is lazy-loaded and runs in the existing PDF worker using native browser bitmap/canvas APIs. It uses bounded image decoding (16 million pixels), processes images sequentially, preserves unsupported images, skips masks/custom color spaces, and refuses digitally signed PDFs. Unsupported images and already efficient files can prevent the requested target. Original bytes are returned if no smaller output is found. No page rasterization, new runtime dependency, external service, or upload was added.
