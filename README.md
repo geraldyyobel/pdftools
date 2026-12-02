@@ -1,5 +1,17 @@
 # Lembar
 
+## Convert from PDF
+
+Alat PDF > Convert dari PDF exports PDF to DOCX, XLSX, PPTX, JPG, PNG, WEBP, BMP, TIFF, SVG, TXT, HTML, CSV, JSON, Markdown, EPUB, or raster PDF/A-2b. One local PDF up to 20 MB per run, optional page ranges (up to 30 selected pages), 72/144/216 DPI, JPEG/WEBP quality 50–100%. Images are exported per-page, with an additional ZIP download for multi-page results. Output is capped at 150 MB and 16 megapixels/page.
+
+PDF.js 6.5.438 legacy build reads/renders PDFs. Workers, fonts, CMaps, ICC and codec WASM assets are self-hosted and lazy-loaded; user file bytes are never uploaded. PDF JavaScript actions are not executed; eval/XFA are disabled. Password-protected PDFs are rejected. Native text is extracted by baseline and x-position, without OCR. Scan/image-only PDFs fail text exports with an actionable message; empty pages in mixed PDFs are disclosed.
+
+DOCX has two explicit modes: editable reflowed text (no original images/layout) or page images (not editable text). PPTX contains one page image per slide, fitted without stretching to the first page's aspect ratio. XLSX contains one sheet per selected page; CSV includes page/line numbers. Columns are heuristically inferred from text gaps and positions, and all values remain strings. Complex tables, merged cells, multi-column reading order and numeric conversion require review. CSV formula-like text is neutralized. JSON retains page dimensions, lines, cells and coordinates. HTML/XML content is escaped; HTML contains no scripts/external assets. Markdown and EPUB contain reflowed text, not page images. EPUB includes a navigation document and spine with uncompressed mimetype first. SVG wraps a PNG page image; it is not a vector reconstruction. BMP is 24-bit uncompressed; TIFF is lossless uncompressed per-page RGBA.
+
+PDF/A-2b is generated from opaque RGB JPEG page images, with embedded sRGB output intent, XMP identification and a file ID. It does not preserve searchable text, forms, signatures, links or attachments. A two-page generated fixture passed veraPDF 1.30.4's built-in 2b profile locally; browser conversions are not individually validated. Validate archival deliverables independently. The converter does not assert that a source PDF already conforms to PDF/A.
+
+New dependencies: docx 9.5.1, PptxGenJS 4.0.1 and PDF.js 6.5.438. Source/license notices are in `dist/vendor/pdf-export-ATTRIBUTION.txt`. QA uses actual exported Office ZIP structures, image decoding, extracted content/page order and local veraPDF; native Microsoft Office rendering has not been verified.
+
 ## Convert to PDF
 
 Alat PDF > Convert ke PDF accepts DOCX, Word 97–2003 DOC, XLSX/XLS, PPTX, JPG/JPEG, PNG, WEBP, BMP, TIFF, HEIC/HEIF, SVG, GIF, TXT, HTML, CSV, Markdown, RTF, ODT, DRM-free EPUB, and JSON. It supports A4/Letter, portrait/landscape, per-file PDF downloads/open action, and batch ZIP. Images fit within pages; TIFF uses every frame, GIF/HEIC use the first image. SVG is sanitized and rasterized; inline CSS, scripts, foreign objects, animation, and external resources are removed.

@@ -1,0 +1,10 @@
+PDF export dependencies, locally hosted and loaded on demand:
+
+PDF.js 6.5.438, Mozilla Foundation, Apache-2.0. Legacy browser build for wider compatibility. Source: https://github.com/mozilla/pdf.js/releases/tag/v6.5.438
+The pdfjs directory includes the original LICENSE plus font, CMap, ICC, and WASM notices shipped by Mozilla. JavaScript actions in PDFs are not executed by the export flow.
+docx 9.5.1, MIT, Dolan and contributors: https://github.com/dolanmiu/docx . Original browser IIFE distribution.
+PptxGenJS 4.0.1, MIT, Brent Ely and contributors: https://github.com/gitbrent/PptxGenJS . Original browser bundle includes JSZip (MIT/GPL dual licensed), whose copyright notices remain in the bundle.
+sRGB output profile: Copyright International Color Consortium, 2015. See sRGB.LICENSE. Retrieved from PDFKit 0.17.2 (pdfkit-profile.LICENSE also retained).
+Existing SheetJS, UTIF/pako, fflate, and pdf-lib bundles retain their adjacent licenses and notices.
+
+veraPDF 1.30.4 is used only for local QA, not shipped with the app and not invoked on user files in the browser. The generated two-page raster PDF/A-2b fixture passed validation with the built-in 2b profile.
